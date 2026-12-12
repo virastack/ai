@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [v2.3.0] - 2026-12-12
 
 ### Added
 - **What a feature is:** `architecture` defines a feature as one business domain, named after its entity (`users`) or its capability (`auth`). A page is not a feature, a query belongs to the feature of the entity it returns, and page or layer names (`dashboard`, `common`) are banned. Agents no longer pack a whole app into one feature.
