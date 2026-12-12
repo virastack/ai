@@ -11,7 +11,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const TEMPLATES = path.join(ROOT, "templates");
 
 /** Size budget of one install, in bytes. Every rule loads into real sessions, so growth must be a decision. */
-const MAX_INSTALL_BYTES = { nextjs: 30000, tanstack: 30000 };
+const MAX_INSTALL_BYTES = { nextjs: 33500, tanstack: 33500 };
 
 const FRAMEWORKS = ["nextjs", "tanstack"];
 const ctxFor = (framework, overrides = {}) => ({
@@ -58,6 +58,9 @@ describe("rule loading", () => {
       "src/app/layout.tsx": ["react", "typescript", "nextjs", "performance"],
       "src/proxy.ts": ["typescript", "nextjs"],
       "src/features/users/actions/create-user.ts": ["typescript", "nextjs"],
+      "src/features/users/server/get-user.server.ts": ["typescript", "nextjs"],
+      "src/server/db.server.ts": ["typescript", "nextjs"],
+      "src/server/api.server.ts": ["typescript", "nextjs", "api"],
       "src/features/users/api/get-users.api.ts": ["typescript", "api", "server-state"],
       "src/features/users/hooks/use-users.ts": ["typescript", "react", "server-state"],
       "src/features/users/components/UserForm.tsx": ["typescript", "react", "ui", "forms", "performance"],
@@ -71,6 +74,10 @@ describe("rule loading", () => {
       "src/start.ts": ["typescript", "tanstack-start"],
       "src/router.tsx": ["react", "typescript", "tanstack-start"],
       "src/features/users/api/get-user.api.ts": ["typescript", "tanstack-start", "api", "server-state"],
+      "src/features/users/server/get-user.server.ts": ["typescript", "tanstack-start"],
+      "src/server/db.server.ts": ["typescript", "tanstack-start"],
+      "src/server/api.server.ts": ["typescript", "tanstack-start", "api"],
+      "src/features/users/api/users.functions.ts": ["typescript", "tanstack-start", "api", "server-state"],
       "src/features/users/components/UserForm.tsx": ["typescript", "react", "ui", "forms", "performance"],
       "src/lib/query-client.ts": ["typescript", "server-state"],
     },

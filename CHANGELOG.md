@@ -1,5 +1,18 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+- **What a feature is:** `architecture` defines a feature as one business domain, named after its entity (`users`) or its capability (`auth`). A page is not a feature, a query belongs to the feature of the entity it returns, and page or layer names (`dashboard`, `common`) are banned. Agents no longer pack a whole app into one feature.
+- **`server/` folders:** `features/<feature>/server/` for feature server code and `src/server/` for shared clients built with secrets (database, cache, auth) and session helpers, with no queries or business logic. Files end in `.server.ts`; Next.js adds `import "server-only"`, TanStack Start relies on its import protection. `nextjs` and `tanstack-start` now load for these files.
+- **Database placement:** with its own database, the client and every query live only in `server/`; with an external API, the api layer calls it, never both for one entity. `server/` functions authorize the record and return only the fields the caller needs.
+
+### Changed
+- **`lib/` is browser-safe:** a file that reads a secret, the database, cookies or request headers moves to `server/`. A library with a browser and a server client gets one file in each.
+- **`nextjs`:** Server Actions call `server/` or the api layer instead of a blanket "no direct database access". Server Components call `server/` directly; client reads go `api/` → Route Handler → `server/`.
+- **`tanstack-start`:** Server function handlers call `server/` and use its imports only inside `.handler()`. Server functions live in `*.functions.ts` files in `api/`, following TanStack Start's file layout; calls that need the database, a secret or the session go through one.
+- **`api` auth:** `src/lib/api.ts` reads only browser state. Server-side auth uses a second `createApi` instance in `src/server/api.server.ts` that forwards only the auth cookie or token. Auth never goes in per-call `headers`, which reach absolute URLs, and tokens never enter a `queryKey`.
+
 ## [v2.2.2] - 2026-11-20
 
 ### Changed

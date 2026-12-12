@@ -6,6 +6,8 @@ paths:
   - "src/proxy.ts"
   - "next.config.ts"
   - "src/features/**/actions/**/*.ts"
+  - "src/features/**/server/**/*.ts"
+  - "src/server/**/*.ts"
 ---
 
 # Next.js 16
@@ -27,11 +29,12 @@ Check unfamiliar APIs in `node_modules/next/dist/docs/`.
 - `"use cache"` (`cacheLife`, `cacheTag`) only with `cacheComponents: true` in `next.config.ts`. Cached scopes cannot read `cookies()`, `headers()` or `searchParams`: read them outside and pass the value in.
 - After a write: `updateTag(tag)` inside a Server Action for read-your-writes; `revalidateTag(tag, "max")` for stale-while-revalidate.
 - Pass only serializable, non-sensitive data to Client Components. Import `server-only` in server-only modules (Next.js resolves it, so no install is needed).
+- Data that needs the database, a secret or the session: Server Components call `server/` directly, never their own Route Handlers; to prefetch, call `queryClient.query({ queryKey: userKeys.detail(id), queryFn: () => getUser(id) })` with a `server/` function; this is the one exception to defining each query once. When the browser cannot reach the source itself, client reads go `api/` → Route Handler in `src/app/api/` → `server/`.
 
 ## Server Actions
 
 - One file per action in `features/<feature>/actions/` (`create-project.action.ts`), `"use server"` at the top. Never inline.
-- Every action is a public POST endpoint. Authenticate, validate with the feature's Zod schema and use only the parsed data, authorize the specific record, then call the api layer (no direct database access). Return `{ data, error }` with only the fields the UI needs, never raw errors.
+- Every action is a public POST endpoint. Authenticate, validate with the feature's Zod schema and use only the parsed data, then call `server/` (own database, or an external API that needs the session) or the api layer (public external API). Never query the database inside the action; `server/` authorizes the record. Return `{ data, error }` with only the fields the UI needs, never raw errors.
 - Use actions for mutations. They run one at a time per client, so read data in Server Components or Route Handlers.
 
 ## proxy.ts

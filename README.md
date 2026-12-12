@@ -78,8 +78,8 @@ Two rules are always loaded. The others load when the agent works on matching fi
 | `architecture` | Always: folder tree, feature boundaries, imports |
 | `typescript` | `src/**/*.{ts,tsx}` |
 | `react` | `src/**/*.tsx`, hooks |
-| `nextjs` | `src/app/**`, `src/proxy.ts`, `next.config.ts`, feature `actions/` (Next.js only) |
-| `tanstack-start` | `src/routes/**`, `src/router.tsx`, `src/start.ts`, feature `api/` (TanStack Start only) |
+| `nextjs` | `src/app/**`, `src/proxy.ts`, `next.config.ts`, feature `actions/`, `server/` (Next.js only) |
+| `tanstack-start` | `src/routes/**`, `src/router.tsx`, `src/start.ts`, feature `api/`, `server/` (TanStack Start only) |
 | `ui` | `src/components/**`, feature components, `src/styles/` |
 | `forms` | `*Form*.tsx`, `schemas/` |
 | `api` | `src/lib/api.ts`, feature `api/` |

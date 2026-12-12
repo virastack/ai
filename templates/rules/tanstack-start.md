@@ -6,6 +6,8 @@ paths:
   - "src/router.tsx"
   - "src/start.ts"
   - "src/features/**/api/**/*.ts"
+  - "src/features/**/server/**/*.ts"
+  - "src/server/**/*.ts"
 ---
 
 # TanStack Start
@@ -27,10 +29,11 @@ paths:
 
 ## Server functions
 
-- `createServerFn` from `@tanstack/react-start`, exported from the feature's `api/` folder, never defined in components or routes.
+- `createServerFn` from `@tanstack/react-start`, exported from `*.functions.ts` files in the feature's `api/` folder (`users.functions.ts`), never defined in components or routes. Calls that need the database, a secret or the session go through one; loaders and hooks use it as `queryFn`.
 - Validate input with `.validator(zodSchema)`, not `.inputValidator()`.
 - Functions that change state use `{ method: "POST" }`.
 - Check auth in `createMiddleware` or at the top of the handler.
+- The handler calls `server/` functions and never writes queries inline. Read the request with `getRequest()` or `getRequestHeader()` from `@tanstack/react-start/server`, only in a handler or `server/`. Import `server/` statically in the `*.functions.ts` file and reference it only inside `.handler()` (or a server route): the compiler drops it from the client bundle there, and import protection fails the build anywhere else. Never `await import()` it. A dev warning can be a false positive; the build decides.
 - In code consumed by Query or Router, throw on failure: `redirect()`, `notFound()` or an error with a safe message, because thrown messages reach the client. A resolved `{ data, error }` counts as success there.
 - Secrets stay in server code; `VITE_` env vars are public.
 - `src/start.ts` must keep `createCsrfMiddleware`: defining this file turns off the automatic one. Non-GET server routes need their own same-origin check.
